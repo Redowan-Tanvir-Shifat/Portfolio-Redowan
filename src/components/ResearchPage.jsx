@@ -149,7 +149,7 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
                   <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                     Research Area
                   </p>
-                  <p className="text-gray-900 font-medium mt-0.5">{study.area}</p>
+                  <p className="text-gray-800 mt-0.5">{study.area}</p>
                 </div>
               )}
               {study.status && (
@@ -157,7 +157,7 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
                   <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                     Manuscript Status
                   </p>
-                  <p className="text-gray-900 font-medium mt-0.5">{study.status}</p>
+                  <p className="text-gray-800 mt-0.5">{study.status}</p>
                 </div>
               )}
               {study.authorship && (
@@ -173,7 +173,7 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
                   <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                     Venue
                   </p>
-                  <p className="text-gray-700 mt-0.5">{study.venue}</p>
+                  <p className="text-gray-800 mt-0.5">{study.venue}</p>
                 </div>
               )}
               {study.year && (
@@ -181,7 +181,7 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
                   <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                     Year
                   </p>
-                  <p className="text-gray-700 font-mono mt-0.5">{study.year}</p>
+                  <p className="text-gray-800 font-mono mt-0.5">{study.year}</p>
                 </div>
               )}
               {study.funding && (
@@ -189,17 +189,36 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
                   <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                     Funding
                   </p>
-                  <p className="text-gray-700 mt-0.5 leading-snug">{study.funding}</p>
+                  <p className="text-gray-800 mt-0.5 leading-snug">{study.funding}</p>
                 </div>
               )}
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                   Author
                 </p>
-                <p className="text-gray-900 font-medium mt-0.5">
+                <p className="text-gray-800 mt-0.5">
                   {study.authors || selfName}
                 </p>
               </div>
+              {study.supervisor && (
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
+                    Supervisor
+                  </p>
+                  {typeof study.supervisor === 'string' ? (
+                    <p className="text-gray-800 mt-0.5">{study.supervisor}</p>
+                  ) : (
+                    <div className="mt-0.5 leading-snug">
+                      <p className="text-gray-800">{study.supervisor.name}</p>
+                      {study.supervisor.affiliation && (
+                        <p className="text-xs text-gray-500 mt-0.5">
+                          {study.supervisor.affiliation}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {(linkItems.length > 0 || study.links?.bibtex) && (
@@ -318,16 +337,13 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
                     <h4 className="text-xs font-mono uppercase tracking-wider text-gray-500 mb-3">
                       Preprocessing Pipeline
                     </h4>
-                    <ol className="space-y-2.5">
+                    <ul className="space-y-2.5 border-l-2 border-gray-200 pl-4 text-[13.5px] sm:text-sm text-gray-700">
                       {study.preprocessing.map((step, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-[13.5px] text-gray-700 leading-relaxed">
-                          <span className="font-mono text-xs text-gray-500 bg-gray-100 border border-gray-200 px-1.5 py-0.5 rounded-sm shrink-0 mt-0.5">
-                            {idx + 1}
-                          </span>
-                          <span>{step}</span>
+                        <li key={idx} className="leading-relaxed">
+                          {step}
                         </li>
                       ))}
-                    </ol>
+                    </ul>
                   </div>
                 )}
               </section>

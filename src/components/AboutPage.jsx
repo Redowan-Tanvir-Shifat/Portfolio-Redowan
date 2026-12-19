@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Github, Linkedin, MapPin, Phone } from 'lucide-react';
+import EmailLink from './EmailLink';
 
 export default function AboutPage({ basics, research, projects, onNavigate }) {
   const [imgError, setImgError] = useState(false);
@@ -113,18 +114,27 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
                   Connect
                 </p>
                 <div className="flex flex-col gap-1.5">
-                  {activeLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 w-fit"
-                    >
-                      {link.label}
-                      <ArrowUpRight className="w-3.5 h-3.5 text-gray-500" />
-                    </a>
-                  ))}
+                  {activeLinks.map((link) => {
+                    const lower = link.label.toLowerCase();
+                    return (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 w-fit"
+                      >
+                        {lower === 'github' && (
+                          <Github className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                        )}
+                        {lower === 'linkedin' && (
+                          <Linkedin className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                        )}
+                        <span>{link.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                      </a>
+                    );
+                  })}
                   {basics.phone && (
                     <a
                       href={`tel:${basics.phone.replace(/[^+\d]/g, '')}`}
@@ -134,15 +144,7 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
                       <span>{basics.phone}</span>
                     </a>
                   )}
-                  {basics.email && (
-                    <a
-                      href={`mailto:${basics.email}`}
-                      className="inline-flex items-center gap-1.5 font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 break-all"
-                    >
-                      <Mail className="w-3.5 h-3.5 text-gray-500 shrink-0" />
-                      <span>{basics.email}</span>
-                    </a>
-                  )}
+                  {basics.email && <EmailLink email={basics.email} />}
                 </div>
               </div>
             )}

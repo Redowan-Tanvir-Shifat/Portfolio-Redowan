@@ -48,45 +48,52 @@
       "status": "Submitted",
       "authorship": "First Author",
       "funding": "Institute for Advanced Research (IAR), United International University",
-      "title": "Spatial Multi-Omics Integration and Domain Identification",
+      "title": "DualGate-DEC: Spot-Adaptive Gating and Deep Embedding Clustering for Spatial Multi-Omics Domain Identification",
       "authors": "Redowan Tanvir Shifat",
-      "summary": "An unsupervised multi-modal graph deep learning framework that integrates spatial molecular profiles (RNA paired with ADT or ATAC) and physical tissue coordinates to learn unified latent representations and accurately identify anatomical tissue domains.",
+      "supervisor": {
+        "name": "Dr. Riasat Azim",
+        "affiliation": "Associate Professor, Dept. of CSE, UIU"
+      },
+      "summary": "An unsupervised multi-modal graph deep learning framework (DualGate-DEC) that integrates paired spatial molecular profiles (RNA with ADT or ATAC) and physical tissue coordinates using spot-adaptive gated attention fusion and spatially regularized Deep Embedding Clustering (DEC) to identify coherent anatomical tissue domains.",
       "defaultExpanded": true,
       "datasets": [
         {
           "name": "10x Visium Human Lymph Node (A1, D1)",
           "modality": "Spatial Transcriptomics (RNA) + Surface Protein (ADT)",
           "details": "Two human lymph node tissue sections (A1 and D1) pairing spatial gene expression with surface protein abundance and 2D spatial spot coordinates.",
-          "url": ""
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263617"
         },
         {
-          "name": "MISAR-seq Mouse Brain (E11_S1, E13_S1, E15_S1, E18_S1)",
+          "name": "MISAR-seq Mouse Brain (E11.0, E13.5, E15.5, E18.5)",
           "modality": "Spatial Transcriptomics (RNA) + Chromatin Accessibility (ATAC)",
-          "details": "Four embryonic mouse brain developmental stages (E11, E13, E15, E18) jointly profiling spatial RNA expression and chromatin accessibility.",
-          "url": ""
+          "details": "Four embryonic mouse brain developmental stages (E11.0, E13.5, E15.5, E18.5) jointly profiling spatial RNA expression and chromatin accessibility.",
+          "url": "https://github.com/gpenglab/MISAR-seq"
         }
       ],
       "preprocessing": [
-        "Applied Centered Log-Ratio (CLR) normalization for ADT protein profiles and Log1p normalization for RNA/ATAC modalities.",
-        "Performed Highly Variable Gene (HVG) selection and dimensionality reduction (PCA) using Scanpy and AnnData.",
-        "Constructed modality-specific feature k-NN graphs alongside physical coordinate spatial k-NN graphs for multi-modal graph encoding."
+        "Filtered low-abundance genes and selected Highly Variable Genes (HVGs) with Log1p normalization for RNA; applied Centered Log-Ratio (CLR) normalization for ADT protein profiles; and used TF-IDF, Log1p normalization, and PCA for ATAC epigenomic profiles.",
+        "Constructed multi-view graphs combining a cosine feature-similarity k-NN graph, a spatial Euclidean distance k-NN graph, and their common-edge consensus graph via Scanpy and AnnData."
       ],
       "workDetails": [
         {
           "label": "Problem Statement",
-          "text": "Spatial multi-omics technologies simultaneously measure complementary molecular modalities alongside physical tissue coordinates, yet integrating sparse, heterogeneous, high-dimensional modalities without ground-truth supervision remains difficult."
+          "text": "Spatial multi-omics technologies simultaneously measure complementary molecular modalities alongside physical tissue coordinates, yet integrating sparse, heterogeneous modalities without supervision while suppressing spatially isolated noise remains challenging."
         },
         {
           "label": "Research Questions",
-          "text": "How can graph deep learning jointly preserve modality-specific biological signals and local spatial neighborhood structure, and can attention-fused graph autoencoders with trainable clustering outperform existing spatial integration baselines across diverse tissues?"
+          "text": "Can spot-adaptive dual-gating—both within RNA (feature vs. spatial graphs) and across modalities (RNA vs. ADT/ATAC)—combined with spatially regularized Deep Embedded Clustering improve anatomical domain accuracy and spatial continuity over existing integration methods?"
         },
         {
           "label": "Methodology",
-          "text": "Designed an unsupervised multi-modal framework combining Graph Convolutional Network (GCN) encoders, graph autoencoders, cross-modality attention mechanisms, and trainable Deep Embedded Clustering (DEC) to learn unified latent representations."
+          "text": "DualGate-DEC encodes RNA feature-similarity and spatial-distance graphs alongside auxiliary modality (ADT/ATAC) embeddings through Graph Convolutional Network (GCN) branches, fuses representations via spot-adaptive gated attention modules, and refines cluster assignments using two-stage representation pre-training followed by spatially regularized Deep Embedded Clustering (DEC)."
         },
         {
-          "label": "Results Summary",
-          "text": "Evaluated across 6 datasets over 8 random seeds per dataset (48 total runs) against 9 state-of-the-art methods, achieving consistent improvements across clustering metrics (ARI, NMI, AMI, Silhouette, DBI) and spatial coherence metrics (Moran's I, PAS, CHAOS)."
+          "label": "Biological Task & Output",
+          "text": "Given paired spatial multi-omics profiles and 2D tissue coordinates, DualGate-DEC learns unified latent spot embeddings and assigns spatially coherent anatomical tissue domains, supporting downstream differential expression and spatial biomarker discovery."
+        },
+        {
+          "label": "Results & Impact",
+          "text": "Benchmarked across 6 datasets over 8 random seeds per dataset (48 total runs), consistently outperforming 9 competing state-of-the-art methods in both clustering quality (ARI, NMI, AMI, Silhouette, DBI) and spatial coherence (Moran's I, PAS, CHAOS). First-author manuscript submitted to Bioinformatics (Oxford University Press, 2026)."
         }
       ],
       "resultsTable": {
@@ -130,41 +137,73 @@
       "status": "Research Study",
       "authorship": "Lead Researcher",
       "funding": "",
-      "title": "Contrastive Learning for ViT-Based Breast Histopathological Image Classification",
+      "title": "Contrastive Learning for ViT-Based Breast Histopathological Image Classification Under Limited Labeled Data",
       "authors": "Redowan Tanvir Shifat",
-      "summary": "A controlled Vision Transformer benchmark on PatchCamelyon (PCam) comparing an ImageNet-pretrained supervised baseline against a self-supervised contrastive ViT pipeline under limited labeled histopathology data.",
+      "summary": "Trained a Vision Transformer (ViT) classifier to detect metastatic breast cancer in lymph node histopathology tissue patches (Tumor vs. Non-Tumor) under limited labeled data. Benchmarks an ImageNet-pretrained supervised baseline against a self-supervised contrastive pretraining pipeline (SimCLR / InfoNCE) across 10%–100% labeled training subsets on the official held-out test set.",
       "defaultExpanded": true,
       "datasets": [
         {
           "name": "PatchCamelyon (PCam)",
-          "modality": "Breast Histopathology Image Patches",
-          "details": "327,680 color histopathology patches extracted from lymph node sections, partitioned across 10% to 100% labeled training subsets.",
-          "url": ""
+          "modality": "96 × 96 × 3 RGB Breast Histopathology Patches (Binary: Non-Tumor vs. Metastatic Tumor)",
+          "details": "H&E-stained histopathologic tissue patches extracted from sentinel lymph node whole-slide scans of breast cancer patients, annotated for metastatic tumor presence in the central region; evaluated across stratified 10% (2,184), 25% (5,461), 50% (10,922), 75% (16,383), and 100% (21,845) training subsets on the held-out official test set.",
+          "url": "https://github.com/basveeling/pcam"
         }
       ],
       "preprocessing": [
-        "Partitioned training data into controlled labeled subsets (10%–100%) to simulate scarce clinical annotation regimes.",
-        "Applied domain-appropriate image normalization and contrastive view augmentations for self-supervised ViT pretraining."
+        "Implemented lazy HDF5 loading (h5py) in PyTorch Dataset, scaling 96 × 96 × 3 uint8 patches to [0.0, 1.0] float32 tensors and resizing via bilinear interpolation to 224 × 224 with ImageNet mean/std normalization.",
+        "Generated reproducible stratified index splits (10%, 25%, 50%, 75%, 100%) preserving class balance across 2,184 to 21,845 training samples while keeping Validation and Official Test splits untouched.",
+        "Applied single-view domain augmentations (horizontal/vertical flips, 90° rotations) for supervised fine-tuning and dual-view augmentations (random resized crop 0.6–1.0, color/stain jitter, Gaussian blur, flips, rotations) via Albumentations for Stage A contrastive pretraining."
       ],
       "workDetails": [
         {
           "label": "Problem Statement",
-          "text": "Expert annotation of histopathological whole-slide patches is expensive and time-consuming, limiting the effectiveness of standard supervised Vision Transformers when labeled samples are scarce."
+          "text": "Expert annotation of histopathological whole-slide patches is expensive and time-consuming, often causing standard ImageNet-pretrained Vision Transformers to degrade when labeled clinical training data is scarce."
         },
         {
           "label": "Research Questions",
-          "text": "Does self-supervised contrastive pretraining on histopathology patches yield stronger downstream classification accuracy and label efficiency than generic ImageNet-pretrained ViT weights under 10%–100% label budgets?"
+          "text": "Does domain-specific self-supervised contrastive pretraining on histopathology patches (SimCLR / InfoNCE) yield higher downstream tumor classification accuracy, ROC-AUC, and representation separability than generic ImageNet-pretrained ViT weights across 10%–100% label budgets?"
         },
         {
           "label": "Methodology",
-          "text": "Built a two-pipeline Vision Transformer benchmark in PyTorch directly comparing an ImageNet-pretrained supervised ViT baseline against a self-supervised contrastive ViT pipeline under identical evaluation splits."
+          "text": "Built a two-pipeline ViT framework in PyTorch and timm (vit_base_patch16_224 / vit_tiny_patch16_224). Pipeline 1 fine-tunes ImageNet-pretrained ViT directly with Cross-Entropy Loss, AdamW, and Cosine Annealing. Pipeline 2 runs Stage A contrastive pretraining with a 2-layer L2-normalized MLP projection head (128-dim, τ = 0.07), then discards the projection head and fine-tunes the encoder on each 10%–100% labeled subset."
+        },
+        {
+          "label": "Clinical Task & Model Output",
+          "text": "Given a 96 × 96 RGB breast lymph node histopathology patch (resized to 224 × 224), the fine-tuned ViT outputs a binary diagnosis (0: Non-Tumor vs. 1: Metastatic Tumor) along with calibrated cancer probability scores (ROC-AUC) and high-recall tumor screening sensitivity to minimize missed positive cases even when labeled training slides are scarce."
         },
         {
           "label": "Results Summary",
-          "text": "Self-supervised contrastive pretraining demonstrated improved classification accuracy and more consistent performance across limited labeled subsets compared to standard ImageNet pretraining."
+          "text": "Self-supervised contrastive pretraining (SimCLR / InfoNCE) outperformed the ImageNet-pretrained baseline in F1-Score and Recall across all 5 label fractions (10%–100%), achieving peak performance at 75% (F1: 0.8931, ROC-AUC: 0.9645, Accuracy: 0.8996) and the largest gains at 100% (+0.0518 F1, +0.0927 Recall, +0.0377 Accuracy)."
         }
       ],
-      "resultsTable": null,
+      "resultsTable": {
+        "caption": "Table 1: Baseline ViT vs. Self-Supervised Contrastive ViT across 10%–100% labeled PCam subsets.",
+        "columns": [
+          "Label %",
+          "Samples",
+          "Base F1",
+          "CL F1",
+          "Δ F1",
+          "Base AUC",
+          "CL AUC",
+          "Δ AUC",
+          "Base Rec",
+          "CL Rec",
+          "Δ Rec",
+          "Base Acc",
+          "CL Acc",
+          "Δ Acc"
+        ],
+        "highlightRow": null,
+        "rows": [
+          ["10%", "2,184", "0.8068", "0.8113", "+0.0045", "0.9305", "0.9316", "+0.0011", "0.7242", "0.7294", "+0.0052", "0.8300", "0.8337", "+0.0037"],
+          ["25%", "5,461", "0.8578", "0.8735", "+0.0157", "0.9462", "0.9474", "+0.0012", "0.8229", "0.8595", "+0.0366", "0.8663", "0.8780", "+0.0117"],
+          ["50%", "10,922", "0.8569", "0.8573", "+0.0003", "0.9554", "0.9420", "-0.0135", "0.7945", "0.8079", "+0.0135", "0.8700", "0.8681", "-0.0018"],
+          ["75%", "16,383", "0.8676", "0.8931", "+0.0255", "0.9502", "0.9645", "+0.0143", "0.8401", "0.8558", "+0.0157", "0.8744", "0.8996", "+0.0253"],
+          ["100%", "21,845", "0.8171", "0.8689", "+0.0518", "0.9384", "0.9538", "+0.0154", "0.7197", "0.8124", "+0.0927", "0.8421", "0.8799", "+0.0377"]
+        ],
+        "note": "Base = ImageNet-pretrained ViT baseline; CL = Self-Supervised Contrastive (SimCLR / InfoNCE) + ViT; Δ = CL − Base."
+      },
       "links": {
         "paper": "",
         "code": "",
@@ -180,27 +219,32 @@
       "category": "Full-Stack Web Platform",
       "award": "",
       "name": "AgroMarket",
-      "summary": "Bilingual (English/Bangla) agricultural e-commerce platform enabling Bangladeshi farmers to sell produce directly to buyers at fair prices.",
+      "summary": "Bilingual (English/Bangla) agricultural e-commerce platform tailored to Bangladesh's 64-district farming ecosystem—connecting local farmers directly with buyers to eliminate middleman margins and reduce post-harvest produce spoilage.",
       "highlights": [
-        "Multi-Role Dashboards & Auth: Built dedicated Buyer, Farmer, and Admin portals secured with JWT authentication.",
-        "Dynamic Freshness & Pricing Engine: Implemented real-time produce freshness tracking paired with automated dynamic price decay.",
-        "Real-Time Communication & Fulfillment: Integrated Socket.IO live buyer-farmer chat and printable A4 delivery challans."
+        "Bilingual & Localized Commerce: Full English and Bangla (বাংলা) interface supporting local units (kg, mon, piece, dozen, liter), BDT (৳) pricing, and division/district produce filtering.",
+        "Multi-Role RBAC Portals: Dedicated Buyer, Farmer/Seller, and Admin dashboards secured with JWT authentication, public farmer storefronts, wishlists, and 1-click order reorder.",
+        "Dynamic Produce Aging Engine: Real-time MySQL view computing freshness scores and dynamic BDT price decay from harvest date and shelf life down to a configurable floor price.",
+        "Real-Time Chat & Fulfillment: Socket.IO buyer–farmer live chat, instant notification alerts, bKash/Nagad/Rocket/COD checkout flows, and printable A4 delivery challans."
       ],
       "details": [
         {
           "label": "Problem & Purpose",
-          "text": "Designed to connect Bangladeshi farmers directly with buyers at fair market prices while supporting both English and Bangla interfaces."
+          "text": "Designed to eliminate middleman syndicates and reduce post-harvest produce loss by connecting Bangladeshi farmers directly with urban and wholesale buyers at transparent, fair prices."
         },
         {
-          "label": "Architecture & Auth",
-          "text": "Built with a React frontend, Express.js REST APIs, relational SQL database, Cloudinary media storage, and role-based JWT authentication across Buyer, Farmer, and Admin dashboards."
+          "label": "Backend & MySQL Schema",
+          "text": "Built with Node.js and Express.js MVC REST APIs backed by a normalized MySQL schema (users, sellers, bilingual categories, products, notifications, and chat tables), plus a live SQL view (v_active_products) for real-time dynamic pricing and low-stock/expiry status computation."
         },
         {
-          "label": "Real-Time Features",
-          "text": "Implemented a live produce freshness and dynamic price-decay engine, real-time Socket.IO buyer-farmer chat, and printable A4 delivery challans."
+          "label": "Real-Time & Media Stack",
+          "text": "Integrated Socket.IO for bidirectional buyer–farmer messaging and real-time notification alerts, JWT role-based access control, and Cloudinary CDN for produce imagery and user avatars."
+        },
+        {
+          "label": "Frontend Architecture",
+          "text": "Component-driven React and Tailwind CSS SPA spanning 15 role-protected pages and 2 global real-time widgets, supporting both courier delivery and direct farm pickup."
         }
       ],
-      "stack": ["React", "Express.js", "SQL", "Socket.IO", "JWT", "Cloudinary"],
+      "stack": ["React", "Node.js", "Express.js", "MySQL", "Socket.IO", "JWT", "Cloudinary", "Tailwind CSS"],
       "codeUrl": "https://github.com/Redowan-Tanvir-Shifat/AgroMarket",
       "liveUrl": "https://agro-market-phi.vercel.app/"
     },

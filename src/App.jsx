@@ -6,6 +6,7 @@ import ResearchPage from './components/ResearchPage';
 import ProjectsPage from './components/ProjectsPage';
 import EducationPage from './components/EducationPage';
 import ExperiencePage from './components/ExperiencePage';
+import Footer from './components/Footer';
 
 function parseHashRoute(hash) {
   const clean = (hash || '#/').replace(/^#\/?/, '').trim();
@@ -86,28 +87,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="w-full bg-gray-50 border-t border-gray-200 mt-auto">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-gray-500">
-          <span>
-            © {currentYear} {basics.name}
-          </span>
-          <div className="flex flex-wrap items-center gap-4">
-            {basics.links
-              ?.filter((l) => l.url)
-              .map((l) => (
-                <a
-                  key={l.label}
-                  href={l.url}
-                  target={l.url.startsWith('mailto:') ? undefined : '_blank'}
-                  rel={l.url.startsWith('mailto:') ? undefined : 'noreferrer'}
-                  className="hover:text-gray-900 transition-colors"
-                >
-                  {l.label}
-                </a>
-              ))}
-          </div>
-        </div>
-      </footer>
+      <Footer basics={basics} />
     </div>
   );
 }

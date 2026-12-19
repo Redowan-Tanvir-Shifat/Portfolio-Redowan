@@ -1,4 +1,5 @@
-import { ArrowUpRight, FileText, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, FileText, Phone } from 'lucide-react';
+import EmailLink from './EmailLink';
 
 export default function ExperiencePage({ experience, basics }) {
   return (
@@ -90,15 +91,7 @@ export default function ExperiencePage({ experience, basics }) {
                 </p>
               )}
               <div className="mt-5 flex flex-wrap items-center gap-5 text-[13px] font-medium">
-                {basics?.email && (
-                  <a
-                    href={`mailto:${basics.email}`}
-                    className="inline-flex items-center gap-1.5 text-gray-800 hover:text-gray-900 underline decoration-gray-300 underline-offset-4"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-gray-500" />
-                    {basics.email}
-                  </a>
-                )}
+                {basics?.email && <EmailLink email={basics.email} />}
                 {basics?.phone && (
                   <a
                     href={`tel:${basics.phone.replace(/[^+\d]/g, '')}`}
