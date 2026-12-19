@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Database } from 'lucide-react';
+import DropdownSelect from './DropdownSelect';
 
 function ResultsTable({ table }) {
   if (!table || !table.columns?.length || !table.rows?.length) return null;
@@ -115,39 +116,25 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-gray-900 mt-1.5">
             Research &amp; Publications
           </h1>
-          <p className="text-sm text-gray-600 mt-2 max-w-2xl">
-            Detailed documentation of each study—datasets, preprocessing pipelines, methodology, and quantitative evaluation tables.
+          <p className="text-sm sm:text-[15px] leading-relaxed text-gray-600 mt-2">
+            An organized archive of my research studies across bioinformatics, spatial multi-omics, and medical image analysis—covering dataset specifications, preprocessing pipelines, problem formulation, methodology, and quantitative evaluation results.
           </p>
 
-          {/* Clean Study Switcher Tabs */}
-          {research.length > 1 && (
-            <div className="mt-6 flex flex-wrap gap-2 border-t border-gray-200 pt-5">
-              {research.map((item, idx) => {
-                const active = item.id === study.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedId(item.id);
-                      setShowBibtex(false);
-                      window.location.hash = `#/research/${item.id}`;
-                    }}
-                    className={`text-left px-3.5 py-2 rounded-sm border text-[13px] transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-gray-700 border-gray-700 text-white'
-                        : 'bg-white border-gray-300 text-gray-700 hover:border-gray-400 hover:text-gray-900'
-                    }`}
-                  >
-                    <span className={`font-mono text-[11px] block ${active ? 'text-gray-300' : 'text-gray-400'}`}>
-                      Study 0{idx + 1} · {item.status}
-                    </span>
-                    <span className="font-medium line-clamp-1">{item.title}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <DropdownSelect
+            label={`Select Research Study (${research.length})`}
+            ariaLabel="Research studies"
+            selectedId={study.id}
+            options={research.map((item) => ({
+              id: item.id,
+              meta: [item.area, item.status, item.authorship].filter(Boolean).join(' · '),
+              title: item.title,
+            }))}
+            onSelect={(nextId) => {
+              setSelectedId(nextId);
+              setShowBibtex(false);
+              window.location.hash = `#/research/${nextId}`;
+            }}
+          />
         </div>
       </div>
 
@@ -157,12 +144,28 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
           {/* Left Sticky Metadata Rail */}
           <aside className="lg:sticky lg:top-20 space-y-5">
             <div className="border-t border-gray-300 pt-4 space-y-3 text-[13px]">
+              {study.area && (
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
+                    Research Area
+                  </p>
+                  <p className="text-gray-900 font-medium mt-0.5">{study.area}</p>
+                </div>
+              )}
               {study.status && (
                 <div>
                   <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                     Manuscript Status
                   </p>
                   <p className="text-gray-900 font-medium mt-0.5">{study.status}</p>
+                </div>
+              )}
+              {study.authorship && (
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
+                    Authorship
+                  </p>
+                  <p className="text-gray-800 mt-0.5">{study.authorship}</p>
                 </div>
               )}
               {study.venue && (

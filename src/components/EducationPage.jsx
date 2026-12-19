@@ -13,8 +13,8 @@ export default function EducationPage({ education }) {
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-gray-900 mt-1.5">
             Academic Background &amp; Skills
           </h1>
-          <p className="text-sm text-gray-600 mt-2 max-w-2xl">
-            Degrees, scholarships, honors, and technical competencies across machine learning, bioinformatics, and software engineering.
+          <p className="text-sm sm:text-[15px] leading-relaxed text-gray-600 mt-2">
+            Academic degrees, merit tuition scholarships, competition honors, and technical competencies spanning machine learning, deep learning, bioinformatics, computational biology, and full-stack software engineering.
           </p>
         </div>
       </div>

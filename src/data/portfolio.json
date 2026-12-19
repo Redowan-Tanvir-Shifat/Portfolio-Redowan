@@ -2,12 +2,13 @@
   "basics": {
     "name": "Redowan Tanvir Shifat",
     "initials": "RS",
-    "role": "Final-Year B.Sc. in CSE · United International University (CGPA 3.85 / 4.00)",
-    "headline": "ML & AI Researcher · Bioinformatics, Spatial Multi-Omics, Graph Deep Learning & Medical Imaging",
+    "role": "Final-Year B.Sc. in CSE · CGPA 3.85 / 4.00",
+    "headline": "ML & AI Researcher · Bioinformatics · Spatial Multi-Omics · Healthcare AI · Medical Imaging",
     "affiliation": "United International University (UIU)",
     "location": "Dhaka, Bangladesh",
     "avatar": "/images/profile.jpg",
     "email": "redowantanvirshifat@gmail.com",
+    "phone": "+880 1522-140865",
     "cvUrl": "/papers/cv.pdf",
     "interests": [
       "Machine Learning & Deep Learning",
@@ -19,7 +20,7 @@
     ],
     "bio": [
       "I am a final-year Computer Science and Engineering student at United International University (CGPA 3.85 / 4.00) focused on Machine Learning, Deep Learning, and Healthcare & Biomedical AI. My research centers on unsupervised graph deep learning for spatial multi-omics integration—with a first-author manuscript submitted to Bioinformatics (Oxford University Press) and publication funding approved by IAR, UIU—as well as self-supervised contrastive Vision Transformers for histopathology under limited labeled data.",
-      "Alongside research, I build full-stack web applications and served for one year as an Undergraduate Teaching Assistant (UGA) in the Department of CSE at UIU (2025–2026). I am open to ML/AI Engineer, Intern, and Research Assistant opportunities."
+      "Alongside research, I build full-stack web applications and served for one year as an Undergraduate Assistant (UGA) in the Department of CSE at UIU (2025–2026). I am open to ML/AI Engineer, Intern, and Research Assistant opportunities."
     ],
     "links": [
       { "label": "GitHub", "url": "https://github.com/Redowan-Tanvir-Shifat" },
@@ -28,18 +29,25 @@
     ],
     "highlights": [
       { "value": "3.85 / 4.00", "label": "B.Sc. in CSE CGPA · UIU" },
-      { "value": "1st Author", "label": "Submitted · Bioinformatics (OUP)" },
-      { "value": "6 × 8 Runs", "label": "Spatial Multi-Omics Benchmarks" },
-      { "value": "3× 100%", "label": "Merit Scholarships (Top 2%)" }
-    ]
+      { "value": "1st Author", "label": "Bioinformatics (OUP) · Submitted" },
+      { "value": "Champion", "label": "AOOP Lab · CSE Project Show" },
+      { "value": "3× 100% · 8× 50%", "label": "Merit Scholarships · UIU" }
+    ],
+    "availability": {
+      "title": "Open to ML/AI Engineering & Research Opportunities",
+      "roles": ["ML / AI Engineer", "Research Assistant", "Software / AI Intern"],
+      "description": "Feel free to reach out for research collaborations, graduate lab inquiries, or engineering opportunities where I can contribute to real-world AI and software systems."
+    }
   },
   "research": [
     {
       "id": "spatial-multi-omics",
+      "area": "Bioinformatics",
       "year": "2026",
       "venue": "Bioinformatics (Oxford University Press)",
-      "status": "Submitted · First Author",
-      "funding": "Publication funding approved by IAR, United International University",
+      "status": "Submitted",
+      "authorship": "First Author",
+      "funding": "Institute for Advanced Research (IAR), United International University",
       "title": "Spatial Multi-Omics Integration and Domain Identification",
       "authors": "Redowan Tanvir Shifat",
       "summary": "An unsupervised multi-modal graph deep learning framework that integrates spatial molecular profiles (RNA paired with ADT or ATAC) and physical tissue coordinates to learn unified latent representations and accurately identify anatomical tissue domains.",
@@ -116,9 +124,11 @@
     },
     {
       "id": "contrastive-vit-pcam",
+      "area": "Medical Imaging",
       "year": "",
-      "venue": "Medical Image Analysis · Research Study",
-      "status": "Lead Researcher",
+      "venue": "",
+      "status": "Research Study",
+      "authorship": "Lead Researcher",
       "funding": "",
       "title": "Contrastive Learning for ViT-Based Breast Histopathological Image Classification",
       "authors": "Redowan Tanvir Shifat",
@@ -168,12 +178,27 @@
       "id": "agromarket",
       "group": "Full-Stack",
       "category": "Full-Stack Web Platform",
+      "award": "",
       "name": "AgroMarket",
       "summary": "Bilingual (English/Bangla) agricultural e-commerce platform enabling Bangladeshi farmers to sell produce directly to buyers at fair prices.",
       "highlights": [
         "Multi-Role Dashboards & Auth: Built dedicated Buyer, Farmer, and Admin portals secured with JWT authentication.",
         "Dynamic Freshness & Pricing Engine: Implemented real-time produce freshness tracking paired with automated dynamic price decay.",
         "Real-Time Communication & Fulfillment: Integrated Socket.IO live buyer-farmer chat and printable A4 delivery challans."
+      ],
+      "details": [
+        {
+          "label": "Problem & Purpose",
+          "text": "Designed to connect Bangladeshi farmers directly with buyers at fair market prices while supporting both English and Bangla interfaces."
+        },
+        {
+          "label": "Architecture & Auth",
+          "text": "Built with a React frontend, Express.js REST APIs, relational SQL database, Cloudinary media storage, and role-based JWT authentication across Buyer, Farmer, and Admin dashboards."
+        },
+        {
+          "label": "Real-Time Features",
+          "text": "Implemented a live produce freshness and dynamic price-decay engine, real-time Socket.IO buyer-farmer chat, and printable A4 delivery challans."
+        }
       ],
       "stack": ["React", "Express.js", "SQL", "Socket.IO", "JWT", "Cloudinary"],
       "codeUrl": "https://github.com/Redowan-Tanvir-Shifat/AgroMarket",
@@ -183,12 +208,27 @@
       "id": "shopyonline",
       "group": "Full-Stack",
       "category": "Full-Stack E-Commerce",
+      "award": "",
       "name": "ShopyOnline",
       "summary": "End-to-end e-commerce web application built with relational data modeling, secure checkout, and role-based user portals.",
       "highlights": [
         "Payments & API Architecture: Integrated Stripe payment processing with modular RESTful Express.js APIs.",
         "Relational Database Design: Modeled normalized SQL schemas covering products, inventory, orders, and user roles.",
         "Media & Dashboards: Added Cloudinary image management and role-based multi-user dashboards."
+      ],
+      "details": [
+        {
+          "label": "System Overview",
+          "text": "Full-stack e-commerce platform supporting multi-user role-based dashboards, product management, and online order fulfillment."
+        },
+        {
+          "label": "Backend & Database",
+          "text": "Developed modular RESTful Express.js APIs backed by normalized relational SQL schemas for users, products, and orders."
+        },
+        {
+          "label": "Payments & Media",
+          "text": "Integrated Stripe payment processing for checkout alongside Cloudinary media management for product imagery."
+        }
       ],
       "stack": ["React", "Express.js", "SQL", "Stripe", "Cloudinary"],
       "codeUrl": "https://github.com/Redowan-Tanvir-Shifat/ShopyOnline",
@@ -197,13 +237,28 @@
     {
       "id": "monster-munchkins",
       "group": "Java / OOP",
-      "category": "Champion (AOOP Lab), CSE Project Show 2024",
+      "category": "Desktop & Networked Game",
+      "award": "Champion (AOOP Lab), CSE Project Show 2024",
       "name": "Monster Munchkins: Play & Explore",
       "summary": "Multiplayer 2D island adventure game built in Java applying object-oriented design principles and real-time socket networking.",
       "highlights": [
         "OOP Game Architecture: Designed interactive NPCs, combat mechanics, and dynamic player leveling in Java.",
         "Economy & Inventory: Built an item inventory system and an in-game player-to-player marketplace.",
         "Networked Gameplay: Implemented user authentication and real-time global player chat using Java Socket Networking."
+      ],
+      "details": [
+        {
+          "label": "OOP Game Design",
+          "text": "Architected a 2D island adventure game in Java using object-oriented principles for interactive NPCs, combat mechanics, and dynamic player leveling."
+        },
+        {
+          "label": "Inventory & Marketplace",
+          "text": "Implemented an in-game item inventory system and a player-to-player marketplace for trading items."
+        },
+        {
+          "label": "Networking & Recognition",
+          "text": "Built user authentication and real-time global player chat over Java Socket Networking; awarded Champion (AOOP Lab) at the UIU CSE Project Show 2024."
+        }
       ],
       "stack": ["Java", "OOP", "Socket Networking"],
       "codeUrl": "https://github.com/Redowan-Tanvir-Shifat/Monster_Munchkins",
@@ -213,11 +268,22 @@
       "id": "spam-classifier",
       "group": "ML / NLP",
       "category": "NLP & Machine Learning",
+      "award": "",
       "name": "Email & SMS Spam Classifier",
       "summary": "Comparative NLP classification pipeline benchmarking probabilistic Naive Bayes models on text spam detection.",
       "highlights": [
         "Text Feature Engineering: Built an NLP preprocessing and vectorization pipeline using TfidfVectorizer and Pandas.",
         "Model Benchmarking: Compared Gaussian, Multinomial, and Bernoulli Naive Bayes (GNB, MNB, BNB) on Accuracy and Precision."
+      ],
+      "details": [
+        {
+          "label": "Text Preprocessing & Features",
+          "text": "Built an end-to-end email and SMS preprocessing and vectorization pipeline using Pandas and scikit-learn's TfidfVectorizer."
+        },
+        {
+          "label": "Model Comparison",
+          "text": "Benchmarked Gaussian, Multinomial, and Bernoulli Naive Bayes (GNB, MNB, BNB) classifiers on Accuracy and Precision."
+        }
       ],
       "stack": ["Python", "scikit-learn", "Pandas", "NLP (TF-IDF)"],
       "codeUrl": "https://github.com/Redowan-Tanvir-Shifat/Email-SMS-Spam-Classifier",
@@ -229,19 +295,25 @@
       {
         "period": "Feb 2023 – Feb 2027",
         "degree": "B.Sc. in Computer Science and Engineering",
-        "institution": "United International University (UIU)",
-        "details": "CGPA: 3.85 / 4.00 (12th Trimester · Expected graduating CGPA: 3.86 / 4.00) · Dhaka, Bangladesh"
+        "institution": "United International University (UIU), Dhaka",
+        "details": "CGPA: 3.85 / 4.00 (12th Trimester · Expected graduating CGPA: 3.86 / 4.00)"
       },
       {
-        "period": "2019 – 2021",
-        "degree": "Higher Secondary (HSC) & Secondary (SSC)",
-        "institution": "Board Examinations",
-        "details": "GPA 5.00 / 5.00 in HSC (2021) · GPA 5.00 / 5.00 in SSC (2019)"
+        "period": "2021",
+        "degree": "Higher Secondary Certificate (HSC)",
+        "institution": "Rajuk Uttara Model College, Dhaka",
+        "details": "GPA: 5.00 / 5.00"
+      },
+      {
+        "period": "2019",
+        "degree": "Secondary School Certificate (SSC)",
+        "institution": "Pabna Collectorate Public School and College, Pabna",
+        "details": "GPA: 5.00 / 5.00"
       }
     ],
     "honors": [
       "Merit Tuition Scholarships: 3× 100% (Top 2% in CSE) & 8× 50% (Top 6% in CSE), United International University",
-      "Champion (AOOP Lab), CSE Project Show, United International University (2024)",
+      "Champion (Advanced Object-Oriented Programming Lab), CSE Project Show, United International University (2024) — awarded for Monster Munchkins: Play & Explore, a networked 2D Java multiplayer adventure game.",
       "Champion, Vice Chancellor Cup (Football), United International University (2023)"
     ],
     "skills": [
@@ -307,12 +379,12 @@
   "experience": [
     {
       "period": "2025 – 2026 (1 Year)",
-      "role": "Undergraduate Teaching Assistant (UGA)",
+      "role": "Undergraduate Assistant (UGA)",
       "organization": "Department of Computer Science & Engineering, United International University",
       "highlights": [
-        "Assisted faculty lecturers in conducting undergraduate CSE laboratory sessions.",
-        "Guided students through programming fundamentals, code debugging, algorithmic problem-solving, and academic counseling.",
-        "Supported evaluation of laboratory tasks and programming assignments."
+        "Laboratory Instruction: Assisted faculty lecturers in conducting undergraduate CSE laboratory sessions.",
+        "Mentoring & Debugging: Guided students through programming fundamentals, code debugging, algorithmic problem-solving, and academic counseling.",
+        "Assessment Support: Evaluated laboratory tasks and programming assignments alongside course faculty."
       ]
     }
   ]

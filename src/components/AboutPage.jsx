@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function AboutPage({ basics, research, projects, onNavigate }) {
   const [imgError, setImgError] = useState(false);
@@ -10,25 +10,26 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
   return (
     <div>
       {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-10 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_240px] gap-10 md:gap-14 items-start">
+      <section className="max-w-6xl mx-auto px-6 sm:px-10 pt-8 sm:pt-10 pb-10 md:pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_250px] gap-10 md:gap-14 items-start">
+          {/* Left: Academic Identity, Bio & Interests */}
           <div className="min-w-0">
             <p className="text-xs font-mono uppercase tracking-wider text-gray-500">
               {basics.role}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-gray-900 mt-2.5">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-gray-900 mt-2">
               {basics.name}
             </h1>
 
             {basics.headline && (
-              <p className="text-base sm:text-[17px] font-medium text-gray-700 mt-2 leading-snug max-w-2xl">
+              <p className="text-base sm:text-[17px] font-medium text-gray-700 mt-2 leading-snug">
                 {basics.headline}
               </p>
             )}
 
             {basics.bio?.length > 0 && (
-              <div className="mt-5 space-y-3 text-sm sm:text-[15px] leading-7 text-gray-600 max-w-2xl">
+              <div className="mt-5 space-y-3 text-sm sm:text-[15px] leading-7 text-gray-600">
                 {basics.bio.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -40,7 +41,7 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
                 <p className="text-[11px] font-mono uppercase tracking-widest text-gray-500 mb-2">
                   Research Interests
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {basics.interests.map((interest) => (
                     <span
                       key={interest}
@@ -53,8 +54,7 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
               </div>
             )}
 
-            {/* Primary CTA + Clean Academic Links */}
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('#/research', 'research')}
@@ -64,33 +64,19 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
                 <ArrowRight className="w-3.5 h-3.5 text-gray-200" />
               </button>
 
-              {activeLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-0.5 text-sm font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 transition-colors"
-                >
-                  {link.label}
-                  <ArrowUpRight className="w-3.5 h-3.5 text-gray-500" />
-                </a>
-              ))}
-
-              {basics.email && (
-                <a
-                  href={`mailto:${basics.email}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5 text-gray-500" />
-                  {basics.email}
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={() => onNavigate('#/projects', 'projects')}
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white bg-gray-700 border border-gray-700 px-4 py-2 rounded-sm hover:bg-gray-600 hover:border-gray-600 transition-colors cursor-pointer"
+              >
+                View Projects
+                <ArrowRight className="w-3.5 h-3.5 text-gray-200" />
+              </button>
             </div>
           </div>
 
-          {/* Right Portrait Column */}
-          <aside className="w-52 sm:w-60 md:w-full">
+          {/* Right: Balanced Academic Profile Column */}
+          <aside className="w-56 sm:w-64 md:w-full">
             <div className="border border-gray-200 bg-gray-50 p-1.5 rounded-sm">
               {basics.avatar && !imgError ? (
                 <img
@@ -109,9 +95,9 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
               )}
             </div>
 
-            <div className="mt-3 space-y-1 text-[13px] text-gray-600">
+            <div className="mt-4 pt-3.5 border-t border-gray-200 space-y-1 text-[13px]">
               {basics.affiliation && (
-                <p className="font-medium text-gray-800">{basics.affiliation}</p>
+                <p className="font-medium text-gray-900">{basics.affiliation}</p>
               )}
               {basics.location && (
                 <p className="inline-flex items-center gap-1 text-gray-500">
@@ -120,6 +106,46 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
                 </p>
               )}
             </div>
+
+            {(activeLinks.length > 0 || basics.phone || basics.email) && (
+              <div className="mt-4 pt-3.5 border-t border-gray-200 space-y-2 text-[13px]">
+                <p className="text-[11px] font-mono uppercase tracking-widest text-gray-400">
+                  Connect
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  {activeLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 w-fit"
+                    >
+                      {link.label}
+                      <ArrowUpRight className="w-3.5 h-3.5 text-gray-500" />
+                    </a>
+                  ))}
+                  {basics.phone && (
+                    <a
+                      href={`tel:${basics.phone.replace(/[^+\d]/g, '')}`}
+                      className="inline-flex items-center gap-1.5 font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 w-fit"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                      <span>{basics.phone}</span>
+                    </a>
+                  )}
+                  {basics.email && (
+                    <a
+                      href={`mailto:${basics.email}`}
+                      className="inline-flex items-center gap-1.5 font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 break-all"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                      <span>{basics.email}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
           </aside>
         </div>
       </section>
@@ -130,7 +156,7 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
           <div className="max-w-6xl mx-auto px-6 sm:px-10 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-gray-200">
             {basics.highlights.map((item, idx) => (
               <div key={idx} className={idx > 0 ? 'lg:pl-8' : ''}>
-                <p className="text-xl sm:text-2xl font-semibold font-mono tracking-tight text-gray-900">
+                <p className="text-lg sm:text-xl font-semibold font-mono tracking-tight text-gray-900">
                   {item.value}
                 </p>
                 <p className="text-xs sm:text-[13px] text-gray-600 mt-1">
@@ -142,7 +168,7 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
         </section>
       )}
 
-      {/* Selected Work Overview — keeps About concise & navigates to dedicated pages */}
+      {/* Selected Work Overview */}
       <section className="max-w-6xl mx-auto px-6 sm:px-10 py-12 md:py-14 space-y-12">
         {/* Featured Research Preview */}
         {research?.length > 0 && (
@@ -197,10 +223,10 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
           <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 lg:gap-12 items-start">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-gray-500">
-                02 / Engineering
+                02 / Projects
               </p>
               <h2 className="text-lg font-semibold text-gray-900 mt-1">
-                Recent Projects
+                Engineering Projects
               </h2>
               <button
                 type="button"
@@ -213,8 +239,8 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
             </div>
 
             <div className="divide-y divide-gray-200 border-t border-b border-gray-200">
-              {projects.slice(0, 3).map((project) => (
-                <div key={project.id} className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+              {projects.map((project) => (
+                <div key={project.id} className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-2.5">
                       <h3 className="text-[15px] font-semibold text-gray-900">
@@ -228,30 +254,14 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
                       {project.summary}
                     </p>
                   </div>
-                  <div className="flex items-center gap-4 text-[13px] font-medium shrink-0">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-0.5 text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4"
-                      >
-                        Live
-                        <ArrowUpRight className="w-3.5 h-3.5 text-gray-500" />
-                      </a>
-                    )}
-                    {project.codeUrl && (
-                      <a
-                        href={project.codeUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-0.5 text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4"
-                      >
-                        GitHub
-                        <ArrowUpRight className="w-3.5 h-3.5 text-gray-500" />
-                      </a>
-                    )}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(`#/projects/${project.id}`, 'projects', project.id)}
+                    className="shrink-0 inline-flex items-center gap-1 text-[13px] font-medium text-gray-700 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 cursor-pointer self-start"
+                  >
+                    View project
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               ))}
             </div>
@@ -261,4 +271,3 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
     </div>
   );
 }
-
