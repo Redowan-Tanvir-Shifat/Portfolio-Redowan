@@ -11,7 +11,7 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
   return (
     <div>
       {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-10 pt-8 sm:pt-10 pb-10 md:pb-12">
+      <section className="max-w-6xl mx-auto px-5 sm:px-10 pt-8 sm:pt-10 pb-10 md:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_250px] gap-10 md:gap-14 items-start">
           {/* Left: Academic Identity, Bio & Interests */}
           <div className="min-w-0">
@@ -77,8 +77,8 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
           </div>
 
           {/* Right: Balanced Academic Profile Column */}
-          <aside className="w-56 sm:w-64 md:w-full">
-            <div className="border border-gray-200 bg-gray-50 p-1.5 rounded-sm">
+          <aside className="w-full">
+            <div className="w-52 sm:w-60 md:w-full border border-gray-200 bg-gray-50 p-1.5 rounded-sm">
               {basics.avatar && !imgError ? (
                 <img
                   src={basics.avatar}
@@ -155,9 +155,12 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
       {/* At-a-Glance Academic Highlights Band */}
       {basics.highlights?.length > 0 && (
         <section className="w-full bg-gray-50 border-y border-gray-200">
-          <div className="max-w-6xl mx-auto px-6 sm:px-10 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-gray-200">
+          <div className="max-w-6xl mx-auto px-5 sm:px-10 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-0 divide-y sm:divide-y-0 lg:divide-x divide-gray-200">
             {basics.highlights.map((item, idx) => (
-              <div key={idx} className={idx > 0 ? 'lg:pl-8' : ''}>
+              <div
+                key={idx}
+                className={`${idx > 0 ? 'pt-4 sm:pt-0 lg:pl-8' : ''}`}
+              >
                 <p className="text-lg sm:text-xl font-semibold font-mono tracking-tight text-gray-900">
                   {item.value}
                 </p>
@@ -171,7 +174,7 @@ export default function AboutPage({ basics, research, projects, onNavigate }) {
       )}
 
       {/* Selected Work Overview */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-10 py-12 md:py-14 space-y-12">
+      <section className="max-w-6xl mx-auto px-5 sm:px-10 py-10 md:py-14 space-y-12">
         {/* Featured Research Preview */}
         {research?.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 lg:gap-12 items-start">

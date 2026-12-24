@@ -6,7 +6,7 @@ export default function ExperiencePage({ experience, basics }) {
     <div>
       {/* Page Header Band */}
       <div className="w-full bg-gray-50/80 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 py-8 sm:py-10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-10">
           <p className="text-xs font-mono uppercase tracking-widest text-gray-500">
             04 / Experience
           </p>
@@ -20,7 +20,7 @@ export default function ExperiencePage({ experience, basics }) {
       </div>
 
       {/* Experience Rows */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-6 divide-y divide-gray-200">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10 py-6 divide-y divide-gray-200">
         {experience?.map((exp, idx) => (
           <article
             key={idx}

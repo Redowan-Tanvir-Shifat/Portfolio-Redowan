@@ -109,7 +109,7 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
     <div>
       {/* Page Header Band */}
       <div className="w-full bg-gray-50/80 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 py-8 sm:py-10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-10">
           <p className="text-xs font-mono uppercase tracking-widest text-gray-500">
             01 / Research
           </p>
@@ -139,7 +139,7 @@ export default function ResearchPage({ research, selfName, initialStudyId }) {
       </div>
 
       {/* Editorial Study Dossier */}
-      <article className="max-w-6xl mx-auto px-6 sm:px-10 py-10 md:py-12">
+      <article className="max-w-6xl mx-auto px-5 sm:px-10 py-10 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 lg:gap-12 items-start">
           {/* Left Sticky Metadata Rail */}
           <aside className="lg:sticky lg:top-20 space-y-5">

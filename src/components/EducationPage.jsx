@@ -6,7 +6,7 @@ export default function EducationPage({ education }) {
     <div>
       {/* Page Header Band */}
       <div className="w-full bg-gray-50/80 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 py-8 sm:py-10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-10">
           <p className="text-xs font-mono uppercase tracking-widest text-gray-500">
             03 / Education
           </p>
@@ -19,7 +19,7 @@ export default function EducationPage({ education }) {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-6 divide-y divide-gray-200">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10 py-6 divide-y divide-gray-200">
         {/* Degrees Band */}
         {degrees?.length > 0 && (
           <section className="py-9 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 lg:gap-12 items-start">

@@ -20,7 +20,7 @@ export default function Navbar({ name, cvUrl, currentPage, onNavigate }) {
 
   return (
     <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur border-b border-gray-200">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 h-14 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4">
         <a
           href="#/"
           onClick={(e) => handleNavClick(e, '#/', 'about')}
@@ -79,7 +79,7 @@ export default function Navbar({ name, cvUrl, currentPage, onNavigate }) {
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-gray-200 bg-white px-6 py-3 space-y-2"
+          className="md:hidden border-t border-gray-200 bg-white px-5 py-3 space-y-2"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = currentPage === item.id;

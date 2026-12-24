@@ -67,7 +67,7 @@ export default function Footer({ basics }) {
 
   return (
     <footer className="w-full bg-gray-50 border-t border-gray-200 mt-auto">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 md:py-12">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10 py-10 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Info & Links */}
           <div className="lg:col-span-5 space-y-4">

@@ -422,6 +422,16 @@
   },
   "experience": [
     {
+      "period": "Dec 2026 – Present",
+      "role": "Machine Learning Engineering Intern",
+      "organization": "Flyrank AI",
+      "highlights": [
+        "Model Development & Experimentation: Assisting in designing, training, and evaluating machine learning and deep learning models for real-world AI workflows.",
+        "Data Pipelines & Preprocessing: Building and refining reproducible data cleaning, feature engineering, and evaluation pipelines.",
+        "Deployment & Collaboration: Collaborating with engineering team members to integrate models, monitor performance, and iterate on production-ready improvements."
+      ]
+    },
+    {
       "period": "2025 – 2026 (1 Year)",
       "role": "Undergraduate Assistant (UGA)",
       "organization": "Department of Computer Science & Engineering, United International University",
